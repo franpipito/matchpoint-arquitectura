@@ -570,28 +570,3 @@ de salida y el `DELETE` sin calificar chocaba con ella, enmascarado además por 
 `EXCEPTION WHEN OTHERS` que lo devolvía como error genérico — y la ausencia de policy de
 `DELETE` en `matches`, que hacía que el borrado desde el cliente afectara cero filas sin
 error.
-
----
-
-## Qué haría distinto hoy
-
-**Chat sobre el mismo mecanismo de realtime que el resto.** Toda la app invalida React
-Query desde canales de `postgres_changes`, pero el chat quedó con lectura al abrir más
-append optimista del mensaje propio. Funciona para coordinar un partido puntual, pero es
-la parte menos consistente del sistema y el usuario nota la diferencia. Es un canal más
-sobre `match_messages` y mover el estado del chat a React Query.
-
-**Tipos generados desde el esquema en vez de escritos a mano.** Los tipos de fila de cada
-servicio están tipeados a mano contra lo que devuelve cada `select`. Con
-`supabase gen types typescript` y una verificación en CI, la desincronización entre
-cliente y esquema la agarra el compilador en vez de una suite que hay que acordarse de
-correr. No lo hice porque el esquema se movía todas las semanas; hoy está lo bastante
-estable como para congelarlo.
-
-**Migraciones versionadas desde el día uno.** El esquema se editó en el dashboard de
-Supabase y `supabase/migrations/` quedó vacío; lo único versionado en el repo son los dos
-archivos SQL de los fixes de `leave_match` y `delete_match`, que se aplican a mano. Eso
-significa que no hay forma de levantar el backend desde cero, ni de revisar un cambio de
-esquema en un pull request, ni de tener un entorno de staging que sea de verdad igual a
-producción. La suite de contra-la-base-real es un parche sobre ese problema: detecta que
-algo cambió, pero no lo previene ni lo documenta. Es lo primero que ordenaría.
