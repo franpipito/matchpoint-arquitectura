@@ -1,4 +1,6 @@
-# MatchPoint
+# Playin
+
+> Antes se llamaba MatchPoint.
 
 App móvil para organizar partidos de pádel amateur: crear un partido, encontrar
 jugadores del mismo nivel y zona, cargar el resultado y que quede validado por los
@@ -6,7 +8,7 @@ cuatro. Resuelve el problema real de que los partidos se arman en grupos de What
 y el resultado nunca queda registrado en ningún lado, así que no hay ranking ni
 reputación que sobrevivan al partido siguiente.
 
-Publicada en la App Store: https://apps.apple.com/app/id6784829408
+Publicada en la App Store: https://apps.apple.com/ar/app/playin/id6784829408 · Sitio: https://playin.com.ar
 
 ---
 
